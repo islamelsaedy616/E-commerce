@@ -1,0 +1,3 @@
+:host ::ng-deep .owl-theme .owl-dots .owl-dot span {
+transform: translateY(-40px);
+}

@@ -1,0 +1,35 @@
+<section class="bg-gray-50 dark:bg-gray-900">
+  <div class="container mx-auto py-10 px-5">
+    <h2
+      class="text-sm md:text-xl font-semibold border-b-3 border-[#11bd11] pb-2 w-fit mb-5 dark:text-white"
+    >
+      Shop
+      <span class="text-xl md:text-2xl text-[#11bd11] font-bold">
+        Categories
+      </span>
+    </h2>
+    <div
+      class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
+    >
+      @for (category of allCategories; track $index) {
+      <div
+        class="bg-white dark:bg-gray-800 rounded-xl shadow hover:shadow-lg transition duration-300 cursor-pointer flex flex-col items-center p-4 group border border-gray-200 dark:border-gray-700"
+      >
+        <div class="w-20 h-20 mb-3">
+          <img
+            [src]="category.image"
+            alt="Category"
+            class="w-full h-full object-contain rounded-full border border-gray-200 dark:border-gray-600 p-2 group-hover:scale-105 transition"
+          />
+        </div>
+        <p
+          class="text-sm md:text-base font-medium text-gray-700 dark:text-gray-300 group-hover:text-[#11bd11] flex items-center gap-2"
+        >
+          <i class="fas fa-tag text-[#11bd11] text-xs"></i>
+          {{ category.name }}
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+</section>

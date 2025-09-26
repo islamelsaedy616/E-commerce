@@ -1,0 +1,215 @@
+<section class="bg-gray-50 dark:bg-gray-900">
+  <div class="container py-10 px-3">
+    <div
+      class="flex flex-col-reverse md:flex-row md:justify-evenly items-center"
+    >
+      <!-- Image -->
+      <div class="mt-5 md:mt-0">
+        <img
+          src="/images/signin-g.svg"
+          class="hover:scale-105 transition duration-300"
+          alt="Checkout illustration"
+        />
+      </div>
+
+      <!-- Form -->
+      <div class="md:w-[40%] w-full">
+        <!-- Title -->
+        <div class="mb-6">
+          <h1
+            class="text-gray-800 dark:text-gray-200 text-[25px] md:text-[28px] font-bold mb-1"
+          >
+            Delivery <span class="text-[#11bd11]">Address</span>
+          </h1>
+          <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">
+            Please enter your delivery details to complete checkout.
+          </p>
+        </div>
+
+        <form [formGroup]="formAddress">
+          <div class="flex flex-col gap-3" formGroupName="shippingAddress">
+            <!-- City -->
+            <div class="relative">
+              @let cityControl = formAddress.get('shippingAddress.city');
+              <input
+                formControlName="city"
+                type="text"
+                id="city"
+                class="input peer dark:bg-gray-700 dark:text-gray-200"
+                [ngClass]="
+                  cityControl?.hasError('required') && cityControl?.touched
+                    ? 'inputError'
+                    : 'input'
+                "
+                placeholder=" "
+              />
+
+              <label
+                for="city"
+                [ngClass]="
+                  formAddress
+                    .get('shippingAddress.city')
+                    ?.hasError('required') &&
+                  formAddress.get('shippingAddress.city')?.touched
+                    ? 'labelError'
+                    : 'label dark:text-gray-400'
+                "
+                >City</label
+              >
+            </div>
+
+            <!-- Details -->
+            <div class="relative">
+              @let detailsControl = formAddress.get('shippingAddress.details');
+              <textarea
+                formControlName="details"
+                id="details"
+                [ngClass]="
+                  detailsControl?.hasError('required') &&
+                  detailsControl?.touched
+                    ? 'inputError'
+                    : 'input'
+                "
+                class="input h-20 resize-none peer dark:bg-gray-700 dark:text-gray-200"
+                placeholder=" "
+              ></textarea>
+              <label
+                for="details"
+                [ngClass]="
+                  detailsControl?.hasError('required') &&
+                  detailsControl?.touched
+                    ? 'labelError'
+                    : 'label dark:text-gray-400'
+                "
+                >Full Address Details</label
+              >
+            </div>
+
+            <!-- Phone -->
+            <div class="relative">
+              @let phoneControl = formAddress.get('shippingAddress.phone');
+              <input
+                formControlName="phone"
+                type="tel"
+                id="phone"
+                [ngClass]="
+                  phoneControl?.hasError('required') && phoneControl?.touched
+                    ? 'inputError'
+                    : 'input'
+                "
+                class="input peer dark:bg-gray-700 dark:text-gray-200"
+                placeholder=" "
+              />
+              <label
+                for="phone"
+                [ngClass]="
+                  phoneControl?.hasError('required') && phoneControl?.touched
+                    ? 'labelError'
+                    : 'label dark:text-gray-400'
+                "
+                >Mobile Number</label
+              >
+            </div>
+
+            <!-- Payment -->
+            <div class="mt-3 space-y-2">
+              <p
+                class="text-gray-700 dark:text-gray-300 text-sm font-semibold mb-1"
+              >
+                Choose Payment Method:
+              </p>
+
+              <!-- Cash -->
+              <label
+                [ngClass]="
+                  payment.getError('required') && payment.touched
+                    ? 'border-red-600 text-red-600 dark:text-red-400'
+                    : 'border-[#11bd11] text-gray-600 dark:text-gray-300'
+                "
+                class="flex items-center gap-3 p-3 border border-gray-400 dark:border-gray-600 rounded-lg cursor-pointer transition hover:border-[#11bd11] hover:bg-green-50 dark:hover:bg-gray-700"
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  [formControl]="payment"
+                  value="cash"
+                  class="text-[#11bd11] focus:ring-[#11bd11]"
+                />
+                <span class="font-medium">Cash on Delivery</span>
+              </label>
+
+              <!-- Visa -->
+              <label
+                [ngClass]="
+                  payment.getError('required') && payment.touched
+                    ? 'border-red-600 text-red-600 dark:text-red-400'
+                    : 'border-[#11bd11] text-gray-600 dark:text-gray-300'
+                "
+                class="flex items-center gap-3 p-3 border border-gray-400 dark:border-gray-600 rounded-lg cursor-pointer transition hover:border-[#11bd11] hover:bg-green-50 dark:hover:bg-gray-700"
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  [formControl]="payment"
+                  value="visa"
+                  class="text-[#11bd11] focus:ring-[#11bd11]"
+                />
+                <span class="font-medium">Credit / Debit Card</span>
+              </label>
+            </div>
+
+            <!-- Button -->
+            <button
+              (click)="submitForm()"
+              type="button"
+              class="bg-[#11bd11] rounded-lg text-white py-2.5 px-4 font-semibold text-sm hover:bg-[#349234] transition duration-300"
+            >
+              Continue to Checkout
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Alert -->
+    @if (errorAlert) {
+    <div
+      id="alert-additional-content-2"
+      class="absolute z-[99999] top-4 left-1/2 transform -translate-x-1/2 p-4 mb-4 w-[90%] md:w-[35%] text-red-800 dark:text-red-400 border border-red-300 dark:border-red-800 rounded-lg bg-red-50 dark:bg-gray-800"
+      role="alert"
+    >
+      <div class="flex items-center justify-center">
+        <span class="sr-only">Error</span>
+        <h3 class="text-lg font-medium">Please fill all required fields</h3>
+      </div>
+
+      <div class="mt-2 mb-4 text-sm text-center">
+        Some fields are missing or invalid. Please check your delivery details
+        and payment method.
+      </div>
+    </div>
+    } @if (isSuccess) {
+    <div class="overlay">
+      <div class="success-popup">
+        <div class="circle">
+          <svg
+            class="checkmark"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 60 60"
+          >
+            <circle
+              class="checkmark-circle"
+              cx="30"
+              cy="30"
+              r="28"
+              fill="none"
+            />
+            <path class="checkmark-check" fill="none" d="M18 32l8 8 16-18" />
+          </svg>
+        </div>
+        <p class="success-text">Cash on Delivery</p>
+      </div>
+    </div>
+    }
+  </div>
+</section>

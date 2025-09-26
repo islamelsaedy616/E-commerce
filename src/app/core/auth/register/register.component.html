@@ -1,0 +1,435 @@
+<section class="bg-gray-50 dark:bg-gray-900">
+  <div class="container py-10 px-3 relative">
+    <div
+      class="flex flex-col-reverse md:flex-row md:justify-evenly items-center"
+    >
+      <!----------------- Image ----------------->
+      <div class="mt-5 md:mt-0">
+        <img
+          src="/images/signup-g.svg"
+          class="hover:scale-105 transition duration-300"
+          alt=""
+        />
+      </div>
+
+      <!----------------- Form ----------------->
+      <div class="md:w-[40%]">
+        <!-- Title -->
+        <div class="mb-8">
+          <h1
+            class="text-gray-800 dark:text-gray-200 text-[25px] md:text-[28px] font-bold mb-1"
+          >
+            Get Start <span class="text-[#11bd11]">Shopping</span>
+          </h1>
+          <p class="text-gray-500 dark:text-gray-400 text-sm font-medium mb-4">
+            Welcome to FreshCart! Enter your email to get started.
+          </p>
+        </div>
+
+        <!-- Inputs -->
+        <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+          <div class="flex flex-col gap-3">
+            <!-- Name -->
+            <div>
+              @let nameControl =registerForm.get('name');
+
+              <div class="relative">
+                <input
+                  [ngClass]="
+                    nameControl?.errors && nameControl?.dirty
+                      ? 'inputError'
+                      : 'input'
+                  "
+                  type="text"
+                  formControlName="name"
+                  id="name"
+                  class="peer"
+                  placeholder=" "
+                />
+                <label
+                  for="name"
+                  [ngClass]="
+                    nameControl?.errors && nameControl?.dirty
+                      ? 'labelError'
+                      : 'label'
+                  "
+                  >Name</label
+                >
+              </div>
+              <!-- Alert  -->
+              @if (nameControl?.errors && nameControl?.touched ) {
+              <div
+                class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+                role="alert"
+              >
+                <svg
+                  class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                  />
+                </svg>
+                <span class="sr-only">Danger</span>
+                <div>
+                  <span class="font-medium"
+                    >The following requirements must be met:</span
+                  >
+                  <ul class="mt-1.5 list-disc list-inside">
+                    @if (nameControl?.getError('required')) {
+                    <li>Name is required</li>
+                    } @if (nameControl?.getError('minlength')) {
+
+                    <li>Name must be at least 3 characters</li>
+                    } @if (nameControl?.getError('maxlength')) {
+                    <li>Name cannot exceed 20 characters</li>
+                    }
+                  </ul>
+                </div>
+              </div>
+              }
+            </div>
+
+            <!-- Email -->
+            <div>
+              @let emailControl = registerForm.get('email') ;
+              <div class="relative">
+                <input
+                  [ngClass]="
+                    emailControl?.errors && emailControl?.dirty
+                      ? 'inputError'
+                      : 'input'
+                  "
+                  type="email"
+                  formControlName="email"
+                  id="email"
+                  class="input peer"
+                  placeholder=" "
+                />
+                <label
+                  for="email"
+                  [ngClass]="
+                    emailControl?.errors && emailControl?.dirty
+                      ? 'labelError'
+                      : 'label'
+                  "
+                  >Email</label
+                >
+              </div>
+              <!-- Alert -->
+              @if (emailControl?.errors && emailControl?.touched ){
+              <div
+                class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+                role="alert"
+              >
+                <svg
+                  class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                  />
+                </svg>
+                <span class="sr-only">Danger</span>
+                <div>
+                  <span class="font-medium"
+                    >The following requirements must be met:</span
+                  >
+                  <ul class="mt-1.5 list-disc list-inside">
+                    @if (emailControl?.getError('required')) {
+
+                    <li>Email is required</li>
+                    }@else if (emailControl?.getError('email')) {
+                    <li>
+                      Must be a valid email address (e.g., user@example.com)
+                    </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+              }
+            </div>
+
+            <!-- Password -->
+            <div>
+              @let passwordControl = registerForm.get('password');
+
+              <div class="relative">
+                <input
+                  [ngClass]="
+                    passwordControl?.errors && passwordControl?.dirty
+                      ? 'inputError'
+                      : 'input'
+                  "
+                  formControlName="password"
+                  [type]="showPass ? 'password' : 'test'"
+                  id="password"
+                  class="input peer"
+                  placeholder=" "
+                />
+                <label
+                  for="password"
+                  [ngClass]="
+                    passwordControl?.errors && passwordControl?.dirty
+                      ? 'labelError'
+                      : 'label'
+                  "
+                  >Password</label
+                >
+                @if (showPass) {
+                <span (click)="showPass = !showPass"
+                  ><i
+                    class="fa-solid fa-eye absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer text-sm text-gray-600 hover:text-gray-800 transition-all duration-200"
+                  ></i
+                ></span>
+                }@else {
+                <span (click)="showPass = !showPass"
+                  ><i
+                    class="fa-solid fa-eye-slash absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer text-sm text-gray-600 hover:text-gray-800 transition-all duration-200"
+                  ></i
+                ></span>
+                }
+              </div>
+
+              <!-- Alert -->
+              @if (passwordControl?.errors && passwordControl?.touched) {
+              <div
+                class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+                role="alert"
+              >
+                <svg
+                  class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                  />
+                </svg>
+                <span class="sr-only">Danger</span>
+                <div>
+                  <span class="font-medium"
+                    >The following requirements must be met:</span
+                  >
+                  <ul class="mt-1.5 list-disc list-inside">
+                    @if (passwordControl?.getError('required')) {
+                    <li>Password is required</li>
+                    }@else if (passwordControl?.getError('pattern')) {
+                    <li>
+                      Password must be at least 8 characters long and include
+                      uppercase, lowercase letters, and a number
+                    </li>
+                    }
+                  </ul>
+                </div>
+              </div>
+              }
+            </div>
+
+            <!-- RePassword -->
+            <div>
+              <div class="relative">
+                <input
+                  [ngClass]="
+                    registerForm.get('rePassword')?.errors &&
+                    registerForm.get('rePassword')?.touched
+                      ? 'inputError'
+                      : 'input'
+                  "
+                  formControlName="rePassword"
+                  [type]="showRePass ? 'password' : 'text'"
+                  id="rePassword"
+                  class="input peer"
+                  placeholder=" "
+                />
+                <label
+                  for="rePassword"
+                  [ngClass]="
+                    registerForm.get('rePassword')?.errors &&
+                    registerForm.get('rePassword')?.touched
+                      ? 'labelError'
+                      : 'label'
+                  "
+                  >RePassword</label
+                >
+                @if (showRePass) {
+                <span (click)="showRePass = !showRePass"
+                  ><i
+                    class="fa-solid fa-eye absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer text-sm text-gray-600 hover:text-gray-800 transition-all duration-200"
+                  ></i
+                ></span>
+                }@else {
+                <span (click)="showRePass = !showRePass"
+                  ><i
+                    class="fa-solid fa-eye-slash absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer text-sm text-gray-600 hover:text-gray-800 transition-all duration-200"
+                  ></i
+                ></span>
+                }
+              </div>
+              <!-- Alert -->
+              @if (registerForm.getError('mismatch') &&
+              registerForm.get('rePassword')?.touched) {
+              <div
+                class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+                role="alert"
+              >
+                <svg
+                  class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                  />
+                </svg>
+                <span class="sr-only">Danger</span>
+                <div>
+                  <span class="font-medium"
+                    >The following requirements must be met:</span
+                  >
+                  <ul class="mt-1.5 list-disc list-inside">
+                    <li>Passwords do not match</li>
+                  </ul>
+                </div>
+              </div>
+              }
+            </div>
+            <!-- Phone -->
+            <div>
+              @let phoneControl = registerForm.get('phone');
+              <div class="relative">
+                <input
+                  [ngClass]="
+                    phoneControl?.errors && phoneControl?.dirty
+                      ? 'inputError'
+                      : 'input'
+                  "
+                  formControlName="phone"
+                  type="tel"
+                  id="phone"
+                  class="input peer"
+                  placeholder=" "
+                />
+                <label
+                  for="phone"
+                  [ngClass]="
+                    phoneControl?.errors && phoneControl?.dirty
+                      ? 'labelError'
+                      : 'label'
+                  "
+                  >Phone</label
+                >
+              </div>
+              <!-- Alert -->
+              @if (phoneControl?.errors && phoneControl?.touched) {
+              <div
+                class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+                role="alert"
+              >
+                <svg
+                  class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                  />
+                </svg>
+                <span class="sr-only">Danger</span>
+                <div>
+                  <span class="font-medium"
+                    >The following requirements must be met:</span
+                  >
+                  <ul class="mt-1.5 list-disc list-inside">
+                    @if (phoneControl?.getError('required')) {
+                    <li>Phone number is required</li>
+                    }@else if (phoneControl?.getError('pattern')) {
+                    <li>Must be a valid Egyptian number</li>
+                    }
+                  </ul>
+                </div>
+              </div>
+              }
+            </div>
+
+            <button
+              [disabled]="registerForm.invalid"
+              type="submit"
+              class="bg-[#11bd11] rounded-lg text-white py-2.5 px-4 font-semibold text-sm hover:bg-[#349234] transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Register
+            </button>
+            <p class="text-gray-500 text-sm font-medium">
+              Already have an account?
+              <a
+                routerLink="/login"
+                class="text-[#11bd11] hover:text-[#349234] transition duration-200"
+                >Login In</a
+              >
+            </p>
+            <p class="text-gray-500 text-xs font-medium">
+              By continuing, you agree to our
+              <span class="text-[#11bd11]">Terms of Service</span> &
+              <span class="text-[#11bd11]">Privacy Policy</span>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Success Alert  -->
+    @if (successAlert) {
+    <div class="overlay">
+      <div class="success-popup">
+        <div class="circle">
+          <svg
+            class="checkmark"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 60 60"
+          >
+            <circle
+              class="checkmark-circle"
+              cx="30"
+              cy="30"
+              r="28"
+              fill="none"
+            />
+            <path class="checkmark-check" fill="none" d="M18 32l8 8 16-18" />
+          </svg>
+        </div>
+        <p class="success-text">Email Registered Successfully</p>
+      </div>
+    </div>
+    }
+    <!-- Error Alert -->
+    @if (errorAlert ) {
+    <div
+      id="alert-additional-content-2"
+      class="absolute z-[99999] top-4 left-1/2 transform -translate-x-1/2 p-4 mb-4 w-[90%] md:w-[35%] text-red-800 border border-red-300 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 dark:border-red-800"
+      role="alert"
+    >
+      <div class="flex items-center justify-center">
+        <span class="sr-only">Error</span>
+        <h3 class="text-lg font-medium">❌ Account Already Exists</h3>
+      </div>
+
+      <div class="mt-2 mb-4 text-sm text-center">
+        This email is already registered. Please try logging in or use a
+        different email
+      </div>
+    </div>
+    }
+  </div>
+</section>

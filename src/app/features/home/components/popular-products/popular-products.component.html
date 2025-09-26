@@ -1,0 +1,30 @@
+<section class="bg-gray-50 dark:bg-gray-900">
+  <div class="container py-5 px-3">
+    <!-- Title -->
+    <div class="mb-10 flex items-center justify-between">
+      <h2
+        class="text-sm md:text-xl font-semibold border-b-3 border-[#11bd11] pb-2 w-fit text-gray-800 dark:text-gray-200"
+      >
+        Shop
+        <span class="text-xl md:text-2xl text-[#11bd11] font-bold">
+          popular products
+        </span>
+      </h2>
+      <a
+        routerLink="/products"
+        class="hover:text-[#11bd11] transition duration-200 text-gray-700 dark:text-gray-300"
+      >
+        View All <i class="fa-solid fa-arrow-right text-[#11bd11]"></i>
+      </a>
+    </div>
+
+    <!-- Products -->
+    <div
+      class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6"
+    >
+      @for (product of productsData.slice(0 , 10); track product._id ) {
+      <app-card [product]="product" />
+      }
+    </div>
+  </div>
+</section>

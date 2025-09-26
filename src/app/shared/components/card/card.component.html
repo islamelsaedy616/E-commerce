@@ -1,0 +1,69 @@
+<div
+  class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded-lg p-3 shadow hover:shadow-lg hover:border-[#0AAD0A] transition duration-150 relative group"
+>
+  <div [routerLink]="['/details', product._id]">
+    <img
+      [src]="product.imageCover"
+      alt=""
+      class="w-full h-52 object-cover mb-3 group-hover:scale-105 transition duration-300 ease-in-out rounded-md"
+    />
+
+    <p class="text-gray-500 dark:text-gray-400 text-xs mb-1 line-clamp-1">
+      {{ product.category.name }}
+    </p>
+    <p
+      class="block text-sm font-medium text-gray-800 dark:text-gray-200 line-clamp-1 hover:text-[#11bd11] transition duration-150"
+    >
+      {{ product.title }}
+    </p>
+
+    <p>
+      <!-- Stars -->
+    </p>
+
+    <ul class="flex my-2 text-xs">
+      <li><i class="fa-solid fa-star text-yellow-400"></i></li>
+      <li><i class="fa-solid fa-star text-yellow-400"></i></li>
+      <li><i class="fa-solid fa-star text-yellow-400"></i></li>
+      <li><i class="fa-solid fa-star text-yellow-400"></i></li>
+
+      <li class="text-gray-400 dark:text-gray-500 ms-0.5">
+        {{ product.ratingsAverage }}
+        ({{ product.ratingsQuantity }})
+      </li>
+    </ul>
+  </div>
+
+  <!-- Overlay -->
+  <div
+    class="absolute inset-0 flex items-center justify-center pointer-events-none"
+  >
+    <ul class="flex items-center text-xs gap-1">
+      <li
+        class="bg-white dark:bg-gray-700 dark:text-gray-200 my-shadow text-gray-700 rounded-full h-8 w-8 flex items-center hover:bg-[#349234] hover:text-white opacity-0 group-hover:opacity-100 justify-center pointer-events-auto transition duration-300 ease-in-out"
+      >
+        <button><i class="fa-solid fa-eye"></i></button>
+      </li>
+      <li
+        class="bg-white dark:bg-gray-700 dark:text-gray-200 my-shadow text-gray-700 rounded-full h-8 w-8 flex items-center justify-center hover:bg-[#349234] hover:text-white opacity-0 group-hover:opacity-100 pointer-events-auto transition duration-300 ease-in-out"
+      >
+        <button>
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- btn -->
+  <div class="flex items-center justify-between mt-3">
+    <h4 class="font-semibold text-sm text-[#001e2b] dark:text-gray-100">
+      ${{ product.price }}
+    </h4>
+    <button
+      (click)="addProductItemToCart(product._id)"
+      class="flex items-center gap-1 bg-[#11bd11] cursor-pointer hover:bg-[#349234] text-white rounded-sm text-xs py-1.5 px-2.5 font-medium transition duration-150"
+    >
+      <i class="fa-solid fa-plus"></i> Add
+    </button>
+  </div>
+</div>
